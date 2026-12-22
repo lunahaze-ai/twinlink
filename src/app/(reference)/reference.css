@@ -232,7 +232,8 @@ body:has(.hc) { background: #fff; }
 .hc[data-wash] main { isolation: isolate; }
 .hc[data-wash] main section:not([data-keep-light]) { background-color: transparent; }
 .hc[data-dark] header > div:last-child > div:first-child { background: var(--color-grey-900); border-color: transparent !important; }
-.hc[data-dark] header > div:last-child > div > div a:not([class*="bg-iris"]), .hc[data-dark] header nav > a, .hc[data-dark] header nav > div > button, .hc[data-dark] header [aria-label$="menu"] { color: var(--color-white); }
+.hc[data-dark] header > div:last-child > div > div:not([class*="bg-white"]) a:not([class*="bg-iris"], .hc-panel *), .hc[data-dark] header nav > a, .hc[data-dark] header nav > div > button, .hc[data-dark] header [aria-label$="menu"] { color: var(--color-white); }
+.hc[data-dark] header [aria-label$="menu"]:is(:hover, [aria-expanded="true"]) { background: var(--color-grey-700); }
 .hc .text-style-72-head-bold { font-family: "HC Jakarta", "HC Jakarta Fallback", sans-serif; font-size: 72px; font-weight: 700; line-height: 80px; }
 .hc .text-style-72-head-med { font-family: "HC Jakarta", "HC Jakarta Fallback", sans-serif; font-size: 72px; font-weight: 500; line-height: 80px; }
 .hc .text-style-60-head-bold { font-family: "HC Jakarta", "HC Jakarta Fallback", sans-serif; font-size: 60px; font-weight: 700; line-height: 68px; }

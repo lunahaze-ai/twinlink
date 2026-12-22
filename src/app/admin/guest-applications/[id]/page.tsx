@@ -4,6 +4,7 @@ import { z } from "zod";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { GuestReviewForm } from "@/components/admin/guest-review-form";
 import { getGuestApplication } from "@/server/queries/guest-applications";
+import { countryName } from "@/lib/countries";
 import { formatDate } from "@/lib/utils";
 
 export default async function GuestDetail({
@@ -37,6 +38,7 @@ export default async function GuestDetail({
             </a>
           </p>
           <p>Phone: {entry.phone || "Not provided (earlier application)"}</p>
+          {entry.country && <p>Country: {countryName(entry.country)}</p>}
           <div>
             <h3 className="text-sm font-medium">Address</h3>
             <p className="mt-2 whitespace-pre-wrap break-words">
