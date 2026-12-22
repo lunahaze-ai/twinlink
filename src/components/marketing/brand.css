@@ -170,13 +170,13 @@
 .marketing-theme.trinity-foundation .foundation-back-top:hover { background: var(--brand-navy-deep); }
 
 /* ---------- Sign in / register ---------- */
-.public-auth { --brand-navy: #0b2a5b; --brand-ink: #0f1b2d; --brand-line: #e3e8f0; color: #334155; }
+.public-auth { --brand-navy: #5a04bc; --brand-ink: #1c1c26; --brand-line: #ebebf1; color: #4a4a58; }
 .public-auth .public-auth-header a:first-child { display: flex; align-items: center; }
 .public-auth .public-auth-header a:last-child { color: var(--brand-navy); font-weight: 600; }
-.public-auth .public-auth-intro > p:first-child { color: #c9971c; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.public-auth .public-auth-intro h1 { color: var(--brand-ink); font-weight: 700; letter-spacing: -.015em; }
+.public-auth .public-auth-intro > p:first-child { color: var(--brand-navy); font-size: 14px; font-weight: 500; }
+.public-auth .public-auth-intro h1 { color: var(--brand-ink); font-weight: 500; letter-spacing: -.025em; }
 .public-auth .public-auth-card { border: 1px solid var(--brand-line); border-top: 1px solid var(--brand-line); border-radius: 12px; box-shadow: 0 18px 44px rgb(15 27 45 / 8%); }
-.public-auth .public-auth-card h2 { color: var(--brand-ink); font-weight: 700; }
+.public-auth .public-auth-card h2 { color: var(--brand-ink); font-weight: 500; letter-spacing: -.025em; }
 .public-auth .public-auth-card button[type="submit"] { border-radius: 6px; font-weight: 600; }
 .public-auth .public-auth-card :is(input) { border-radius: 6px; }
 

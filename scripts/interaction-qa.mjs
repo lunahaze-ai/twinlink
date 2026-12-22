@@ -145,7 +145,7 @@ await check("scorecard reaches a verdict", () => visit("exception-queue-scorecar
 await check("copy button copies the address", () => visit("contact", async (view) => {
   await view.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await view.getByRole("button", { name: "Copy" }).first().click();
-  assert.equal(await view.evaluate(() => navigator.clipboard.readText()), "contact@hcompany.ai");
+  assert.equal(await view.evaluate(() => navigator.clipboard.readText()), "contact@twinlink.tech");
 }));
 await check("story search filters cards", () => visit("newsroom", async (view) => {
   const cards = view.locator("main a[href^='/newsroom/']:visible");

@@ -4,12 +4,13 @@ import { Fade } from "./fade";
 import { Faq } from "./faq";
 import { HeroDots } from "./hero-dots";
 import { InertForm } from "./inert-form";
+import { ProjectApplication } from "./project-application";
 import { Swap } from "./swap";
 
 /** Captured page markup: text, or [element or component name, props, children]. */
 export type ContentNode = string | [string, Record<string, unknown>, ContentNode[]];
 
-const COMPONENTS: Record<string, React.ElementType> = { Link, Fade, Faq, HeroDots, Form: InertForm };
+const COMPONENTS: Record<string, React.ElementType> = { Link, Fade, Faq, HeroDots, Form: InertForm, ProjectApplication };
 
 export function render(node: ContentNode, key: number): React.ReactNode {
   if (typeof node === "string") return node;

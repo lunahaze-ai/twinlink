@@ -12,6 +12,7 @@ export type GuestApplication = {
   email: string;
   phone: string;
   address: string;
+  country: string;
   social: string;
   resume: string;
   cover: string;
@@ -49,6 +50,7 @@ function mapGuestApplication(row: Record<string, unknown>): GuestApplication {
     email: String(row.email),
     phone: String(row.phone),
     address: String(row.address ?? ""),
+    country: String(row.country ?? ""),
     social: String(row.social_url ?? ""),
     resume: String(row.resume_url),
     cover: String(row.cover_letter),

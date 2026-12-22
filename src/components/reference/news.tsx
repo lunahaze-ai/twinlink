@@ -6,11 +6,11 @@ import { Button } from "./ui";
 
 const LEAD = {
   slug: "h-company-aws-european-sovereign-cloud-press-release",
-  image: "/hc/h-company-aws-european-sovereign-cloud-press-release-cover-h.jpg",
+  image: "/hc/h-company-aws-european-sovereign-cloud-press-release-cover-h.jpg?v=2",
   alt: "Title card: Press release: AWS European Sovereign Cloud",
   date: "November 16, 2026",
-  title: "Twinlink launches its NVIDIA-powered agentic AI on the AWS European Sovereign Cloud",
-  summary: "Twinlink's AI agents enable European organizations to automate their operational workflows on sovereign infrastructure within the European Union",
+  title: "H Company launches its NVIDIA-powered agentic AI on the AWS European Sovereign Cloud",
+  summary: "H Company's AI agents enable European organizations to automate their operational workflows on sovereign infrastructure within the European Union",
 };
 
 const POSTS = [
@@ -43,7 +43,7 @@ export function News() {
             {POSTS.map(post => (
               <a key={post.slug} href={href(`/newsroom/${post.slug}`)} className="group flex items-center gap-4 p-4 transition-colors duration-200 hover:bg-grey-250">
                 <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-[6px]">
-                  <Image src={`/hc/${post.slug}-${post.image}.jpg`} alt="" fill sizes="7rem" className="object-cover object-left transition-transform duration-300 group-hover:scale-[1.04]" />
+                  <Image src={`/hc/${post.slug}-${post.image}.jpg?v=2`} alt="" fill sizes="7rem" className="object-cover object-left transition-transform duration-300 group-hover:scale-[1.04]" />
                 </div>
                 <div className="flex min-w-0 flex-col gap-1.5">
                   <p className="t12 text-grey-500">{post.date}</p>
