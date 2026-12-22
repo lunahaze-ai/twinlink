@@ -4,9 +4,9 @@ alter table public.guest_applications add column if not exists country text not 
 
 alter table public.jobs add column if not exists is_project_work boolean not null default false;
 
--- Every role starts as a draft. Publishing one in /admin/jobs opens its online application form.
+-- Every role is published, which opens its online application form. Pause or close one in /admin/jobs to stop applications.
 insert into public.jobs(title, slug, description, employment_type, status, created_by, is_project_work)
-select role.title, role.slug, role.description, 'Contract', 'draft', owner.id, true
+select role.title, role.slug, role.description, 'Contract', 'published', owner.id, true
 from (values
   ('AI training', 'ai-training', 'Help AI models learn by reviewing, labelling and comparing examples.'),
   ('AI agent testing', 'agent-testing', 'Give AI agents everyday computer tasks and report what they get right and wrong.'),
@@ -18,7 +18,8 @@ from (values
   ('Website and app testing', 'software-testing', 'Try new features, find problems and write reports that are easy to act on.')
 ) as role(title, slug, description)
 cross join (select id from public.profiles where role = 'admin' order by id limit 1) as owner
-on conflict (slug) do update set is_project_work = true;
+on conflict (slug) do update set is_project_work = true,
+  status = case when public.jobs.status = 'draft' then 'published' else public.jobs.status end;
 
 drop function if exists public.submit_project_application(text,text,text,text,text);
 create or replace function public.submit_project_application(

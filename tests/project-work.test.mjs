@@ -13,14 +13,17 @@ test("project work accepts valid applications only while the role is published",
   const open = async (slug = "ai-training") => (await anon("select project_work_open($1) o", [slug])).rows[0].o;
   const apply = (n, country, details = "English, two years, ten hours", phone = "+65 5550 0100") => anon("select submit_project_application('ai-training',$1,$2,$3,$4,$5,$6,$7,$8)", [`Person ${n}`, `p${n}@example.com`, phone, "1 Example Street\nExample City 00000", country, "", "https://example.com/resume", details]);
 
-  const roles = (await db.query("select slug from jobs where status='draft' and is_project_work order by slug")).rows.map((row) => row.slug);
+  const roles = (await db.query("select slug from jobs where status='published' and is_project_work order by slug")).rows.map((row) => row.slug);
   const pages = fs.readdirSync(new URL("../src/content/reference/", import.meta.url)).filter((file) => file.startsWith("careers__") && !file.includes("independent-work"));
   assert.deepEqual(roles, pages.map((file) => file.slice(9, -5)).sort());
+  assert.equal(await open(), true);
+  await db.exec("update jobs set status='paused' where slug='ai-training';update jobs set status='draft' where slug='data-entry'");
+  await db.exec(migration("0018_project_work"));
+  assert.equal(await open("data-entry"), true);
   assert.equal(await open(), false);
   await assert.rejects(apply(1, "SG"), /not open/);
 
-  await db.exec("update jobs set status='published' where slug='ai-training'");
-  assert.equal(await open(), true);
+  await db.exec("update jobs set status='published' where slug='ai-training';update jobs set status='closed' where slug='data-entry'");
   for (const [n, country] of [[1, "SG"], [2, "SG"], [3, "SG"], [4, "KE"], [5, "BR"]]) await apply(n, country);
   await apply(1, "SG");
   await assert.rejects(apply(6, "sg"), /Invalid/);
