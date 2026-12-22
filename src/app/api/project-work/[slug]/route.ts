@@ -30,13 +30,13 @@ const application = z.object({
 
 const reply = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-/** Whether the role accepts online applications. Any failure reads as "not open". */
+/** Whether the role accepts applications; null when that could not be checked. */
 export async function GET(_request: Request, { params }: Context) {
   try {
     const { data, error } = await createPublicSupabaseClient().rpc("project_work_open", { p_slug: (await params).slug });
-    return reply({ open: !error && data === true });
+    return reply({ open: error ? null : data === true });
   } catch {
-    return reply({ open: false });
+    return reply({ open: null });
   }
 }
 

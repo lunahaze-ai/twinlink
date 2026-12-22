@@ -41,19 +41,17 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-/** The online form while the role is published; otherwise the email instructions passed as children. */
-export function ProjectApplication({ slug, question, children }: { slug: string; question: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
+/** The online application form. It gives way to a short notice only when the role is paused or closed. */
+export function ProjectApplication({ slug, question }: { slug: string; question: string }) {
+  const [closed, setClosed] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [problem, setProblem] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const url = `/api/project-work/${slug}`;
-  useEffect(() => { fetch(url).then((response) => response.json()).then((role) => setOpen(role.open)).catch(() => {}); }, [url]);
+  useEffect(() => { fetch(url).then((response) => response.json()).then((role) => setClosed(role.open === false)).catch(() => {}); }, [url]);
 
-  // On a developer's machine the form can be seen before the role is published.
-  const preview = !open && process.env.NODE_ENV === "development";
-  if (!open && !preview) return <>{children}</>;
+  if (closed) return <p role="status" className="text-[16px] leading-6 text-grey-600">This role is not accepting applications right now.</p>;
 
   function show(form: HTMLFormElement, found: Record<string, string>) {
     setErrors(found);
@@ -69,7 +67,6 @@ export function ProjectApplication({ slug, question, children }: { slug: string;
     setProblem("");
     if (Object.keys(found).length) return show(form, found);
     setErrors({});
-    if (preview) return setProblem("This is a preview. Nothing was sent, because this role is not published yet.");
     setSending(true);
     try {
       const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
@@ -77,6 +74,7 @@ export function ProjectApplication({ slug, question, children }: { slug: string;
       else {
         const answer = await response.json();
         setProblem(answer.message);
+        if (response.status === 409) setClosed(true);
         show(form, answer.errors ?? {});
       }
     } catch {
@@ -92,7 +90,6 @@ export function ProjectApplication({ slug, question, children }: { slug: string;
 
   return (
     <>
-      {preview && <p className="rounded-[6px] bg-iris-50 px-4 py-3 text-[14px] leading-5 text-iris-600">Local preview. Visitors see the email instructions until this role is published.</p>}
       {sent ? (
         <div role="status" className="flex flex-col gap-2 rounded-[12px] bg-grey-200 p-6">
           <h2 className="text-[18px] font-medium leading-6 tracking-tight text-grey-750">Application received</h2>
